@@ -2,6 +2,8 @@ import 'package:cineplus/features/home/data/repos/home_repo.dart';
 import 'package:cineplus/features/home/logic/home_cubit.dart';
 import 'package:cineplus/features/movie_detail/data/repos/movie_detail_repo.dart';
 import 'package:cineplus/features/movie_detail/logic/movie_detail_cubit.dart';
+import 'package:cineplus/features/search/data/repos/search_repo.dart';
+import 'package:cineplus/features/search/logic/search_cubit.dart';
 import 'package:get_it/get_it.dart';
 
 import '../external_services/local_storage_service.dart';
@@ -17,6 +19,7 @@ Future<void> initServiceLocator() async {
 
   // dio client
   sl.registerLazySingleton<DioClient>(() => DioClient());
+
   // repos
   sl.registerLazySingleton<HomeRepository>(
     () => HomeRepository(sl<DioClient>()),
@@ -24,9 +27,12 @@ Future<void> initServiceLocator() async {
   sl.registerLazySingleton<MovieDetailRepo>(
     () => MovieDetailRepo(sl<DioClient>()),
   );
+  sl.registerLazySingleton<SearchRepo>(() => SearchRepo(sl<DioClient>()));
+
   // cubits
   sl.registerFactory<HomeCubit>(() => HomeCubit(sl<HomeRepository>()));
   sl.registerFactory<MovieDetailCubit>(
     () => MovieDetailCubit(sl<MovieDetailRepo>()),
   );
+  sl.registerFactory<SearchCubit>(() => SearchCubit(sl<SearchRepo>()));
 }
