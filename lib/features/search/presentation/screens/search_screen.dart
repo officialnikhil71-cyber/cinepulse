@@ -1,3 +1,4 @@
+import 'package:cineplus/app/router/app_routes.dart';
 import 'package:cineplus/core/di/service_locator.dart';
 import 'package:cineplus/core/presentation/widgets/app_error_widget.dart';
 import 'package:cineplus/core/presentation/widgets/app_loading_widget.dart';
@@ -90,7 +91,11 @@ class __SearchViewState extends State<_SearchView> {
                   voteAverage: movie.voteAverage,
                   width: double.infinity,
                   onTap: () {
-                    // remaning the route
+                    Navigator.pushNamed(
+                      context,
+                      AppRoutes.movieDetail,
+                      arguments: movie.id,
+                    );
                   },
                 );
               },

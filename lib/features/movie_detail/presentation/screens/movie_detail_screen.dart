@@ -7,6 +7,7 @@ import 'package:cineplus/features/movie_detail/logic/movie_detail_state.dart';
 import 'package:cineplus/features/movie_detail/presentation/widgets/movie_cast_list.dart';
 import 'package:cineplus/features/movie_detail/presentation/widgets/movie_detail_backdrop.dart';
 import 'package:cineplus/features/movie_detail/presentation/widgets/movie_detail_info.dart';
+import 'package:cineplus/features/watchlist/presentation/widgets/watchlist_toggle_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,7 +32,29 @@ class MovieDetailScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      MovieDetailBackdrop(backdropPath: movie.backdropPath),
+                      Stack(
+                        children: [
+                          MovieDetailBackdrop(backdropPath: movie.backdropPath),
+                          Positioned(
+                            top: 0,
+                            right: 16,
+                            child: SafeArea(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.5),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: WatchlistToggleButton(
+                                  id: movie.id,
+                                  title: movie.title,
+                                  posterPath: movie.posterPath,
+                                  voteAverage: movie.voteAverage,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       MovieDetailInfo(
                         movie: movie,
                         onWatchTrailer:

@@ -1,3 +1,4 @@
+import 'package:cineplus/app/router/app_routes.dart';
 import 'package:cineplus/core/presentation/widgets/app_error_widget.dart';
 import 'package:cineplus/core/presentation/widgets/app_loading_widget.dart';
 import 'package:cineplus/core/presentation/widgets/movie_poster_card.dart';
@@ -44,7 +45,11 @@ class WatchlistScreen extends StatelessWidget {
                               posterPath: movie.posterPath,
                               voteAverage: movie.voteAverage,
                               onTap: () {
-                                // TODO : ovieDetailScreen par navigate karo with movie.id,
+                                Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.movieDetail,
+                                  arguments: movie.id,
+                                );
                               },
                             ),
                             Positioned(
